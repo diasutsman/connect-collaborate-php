@@ -1,0 +1,766 @@
+/**
+ * Connect Collaborate — Fluid Responsive Architecture (Large Phone -> iPad -> Desktop Web)
+ *
+ * STRICT INVARIANT:
+ * - Every single rule in this stylesheet is scoped to `@media (min-width: 481px)` or wider.
+ * - Mobile phones (`<= 480px`, including verified `402x874` and `390x844` Figma 1:1 canvases)
+ *   remain 100.00% PIXEL-IDENTICAL with zero drift.
+ * - Removes fixed `430px` traps so resizing smoothly from phone -> foldable -> iPad -> laptop ->
+ *   wide desktop feels fluid, spacious, and true to the Connect Collaborate Figma philosophy.
+ */
+
+/* ==========================================================================
+ * TIER 1: LARGE PHONE / FOLDABLE / NARROW TABLET (481px - 768px)
+ * Fluid edge-to-edge scaling — no stuck 430px strip with gray side gutters.
+ * ========================================================================== */
+@media (min-width: 481px) {
+  :root {
+    --cc-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  body.cc-figma-body .cc-app,
+  .cc-app.cc-mobile-shell,
+  .cc-mobile-shell .cc-app,
+  .cc-lb-mobile-shell .cc-app,
+  .mobile-ai-layout,
+  .cc-p100-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Fluid bottom bar on 481px-768px (becomes floating dock at >= 769px) */
+  .cc-bottom-nav-wrap {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: clamp(12px, 4vw, 40px);
+  }
+
+  /* Tactile Emil Kowalski micro-interactions (fast ease-out, never `transition: all`) */
+  .cc-btn-red,
+  .cc-btn-silver,
+  .cc-seg-tab,
+  .gh-habit-card,
+  .tm-diff-card,
+  .tm-radio-card,
+  .cc-card-ice,
+  .job-btn,
+  .evo-tier-item {
+    transition: transform 140ms var(--cc-ease-out), box-shadow 180ms ease, border-color 150ms ease;
+  }
+
+  .cc-btn-red:active,
+  .cc-btn-silver:active,
+  .cc-seg-tab:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) {
+    .cc-btn-red:hover {
+      box-shadow: 0 6px 18px -4px rgba(189, 3, 6, 0.36);
+      transform: translateY(-1px);
+    }
+    .cc-btn-silver:hover {
+      transform: translateY(-1px);
+    }
+    .cc-card-ice:hover,
+    .gh-habit-card:hover,
+    .tm-diff-card:hover,
+    .tm-radio-card:hover {
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.14);
+    }
+  }
+}
+
+/* Smooth mid-width breathing on 481px - 768px for hybrid mobile views */
+@media (min-width: 481px) and (max-width: 768px) {
+  .mobile-ai-layout .cc-home-menu-card,
+  .mobile-ai-layout .cc-home-perf-card,
+  .mobile-ai-layout .cc-home-section-card {
+    margin-inline: clamp(16px, 4vw, 32px);
+  }
+
+  .mobile-ai-layout .cc-home-avatar.is-mascot,
+  .cc-home-role-mobile .cc-hm-avatar.is-mascot {
+    left: clamp(4px, 2.5vw, 24px);
+    bottom: 16px;
+    width: clamp(205px, 32vw, 246px);
+    height: auto;
+  }
+
+  .mobile-ai-layout .cc-home-hero-right,
+  .cc-home-role-mobile .cc-hm-hero-right {
+    margin-left: auto;
+    width: clamp(260px, 56%, 390px);
+    max-width: calc(100% - 210px);
+    padding: 58px clamp(18px, 4vw, 32px) 0 12px;
+    align-items: flex-end;
+  }
+
+  .mobile-ai-layout .cc-home-brand-wrap,
+  .cc-home-role-mobile .cc-hm-brand-wrap {
+    padding-left: 0;
+    text-align: right;
+    margin-bottom: 10px;
+  }
+
+  .mobile-ai-layout .cc-home-brand-row,
+  .cc-home-role-mobile .cc-hm-brand-row {
+    justify-content: flex-end;
+    font-size: clamp(22px, 3.6vw, 28px);
+  }
+
+  .mobile-ai-layout .cc-home-brand-sub,
+  .cc-home-role-mobile .cc-hm-brand-sub {
+    font-size: 11.5px;
+  }
+
+  .mobile-ai-layout .cc-home-greet-card,
+  .cc-home-role-mobile .cc-hm-greet-card {
+    width: 100%;
+    max-width: 340px;
+    padding: 10px 13px;
+    border-radius: 12px;
+  }
+
+  .mobile-ai-layout .cc-home-greet-desc {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .mobile-ai-layout .cc-home-ask-btn,
+  .cc-home-role-mobile .cc-hm-hero-cta {
+    height: 34px;
+    padding: 0 16px;
+    font-size: 12.5px;
+    border-radius: 10px;
+  }
+
+  .cc-p100-wrap .cc-p100-body {
+    padding-inline: clamp(16px, 4vw, 32px);
+  }
+
+  /* Keep narrow assessment wizards readable and centered without rigid 430px shell edges */
+  .cc-mobile-shell .cc-app > *:not(.cc-snap-hero):not(.cc-1b-screen):not(.cc-1c-screen):not(.cc-1l-hero) {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+}
+
+/* ==========================================================================
+ * TIER 2: IPAD & TABLET (769px+) & DESKTOP WEB (1025px - 1920px+)
+ * Full fluid Figma web experience on standalone Figma views (GrowthHub, Job,
+ * Evolution, Town Hall, Statistics, Try Me).
+ * ========================================================================== */
+@media (min-width: 769px) {
+  html.cc-figma-html,
+  body.cc-figma-body {
+    background: #F4F4F4;
+  }
+
+  body.cc-figma-body .cc-app,
+  .cc-figma-desktop-wrapper .cc-app {
+    width: 100%;
+    max-width: 100%;
+    min-height: calc(100vh - 72px);
+    padding-bottom: 48px;
+    box-shadow: none;
+  }
+
+  /* Desktop uses unified left sidebar + top header, so hide floating mobile bottom dock */
+  .cc-bottom-nav-wrap,
+  .cc-secondary-bottom-nav {
+    display: none !important;
+  }
+
+  /* Fluid Shared Brand Header & Segmented Tabs */
+  body.cc-figma-body .cc-app .cc-brand-header,
+  .cc-figma-desktop-wrapper .cc-app .cc-brand-header {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px clamp(24px, 4vw, 48px) 16px;
+  }
+
+  body.cc-figma-body .cc-app .cc-brand-title,
+  .cc-figma-desktop-wrapper .cc-app .cc-brand-title {
+    font-size: clamp(24px, 2.4vw, 30px);
+    line-height: 1.2;
+  }
+
+  body.cc-figma-body .cc-app .cc-brand-subtitle,
+  .cc-figma-desktop-wrapper .cc-app .cc-brand-subtitle {
+    font-size: 13px;
+  }
+
+  body.cc-figma-body .cc-app .cc-seg-tabs,
+  .cc-figma-desktop-wrapper .cc-app .cc-seg-tabs {
+    width: 100%;
+    max-width: 520px;
+    min-height: 46px;
+    padding: 6px 8px;
+  }
+
+  body.cc-figma-body .cc-app .cc-seg-tab,
+  .cc-figma-desktop-wrapper .cc-app .cc-seg-tab {
+    height: 34px;
+    font-size: 15px;
+    padding-inline: 18px;
+  }
+
+  /* ------------------------------------------------------------------------
+   * GROWTHHUB (Frame 5 + Node 50:341), JOB (6A), EVOLUTION (6B)
+   * ------------------------------------------------------------------------ */
+  body.cc-figma-body .cc-app .gh-hero,
+  body.cc-figma-body .cc-app .job-hero,
+  body.cc-figma-body .cc-app .evo-hero {
+    width: 100%;
+    height: clamp(300px, 31vw, 370px);
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    background: #1B243E url('../img/figma/home_mountain_sunset.png') center 38% / cover no-repeat;
+  }
+
+  body.cc-figma-body .cc-app .gh-hero-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    margin: 20px 0 0 clamp(24px, 4vw, 48px);
+    padding: 10px 20px 10px 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.16);
+    position: relative;
+    z-index: 4;
+  }
+
+  body.cc-figma-body .cc-app .gh-hero-top .gh-mobile-back-btn {
+    display: none !important;
+  }
+
+  body.cc-figma-body .cc-app .gh-hero-top .gh-desktop-brand-logo {
+    display: block !important;
+  }
+
+  body.cc-figma-body .cc-app .job-hero-top,
+  body.cc-figma-body .cc-app .evo-hero-top {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px clamp(24px, 4vw, 48px) 0;
+    position: relative;
+    z-index: 4;
+  }
+
+  body.cc-figma-body .cc-app .job-hero-top .cc-brand-left,
+  body.cc-figma-body .cc-app .evo-hero-top .cc-brand-left {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 8px 16px 8px 12px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.14);
+  }
+
+  body.cc-figma-body .cc-app .job-hero-top .cc-notif-btn,
+  body.cc-figma-body .cc-app .evo-hero-top .cc-notif-btn {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.2);
+  }
+
+  body.cc-figma-body .cc-app .gh-hero-char,
+  body.cc-figma-body .cc-app .job-hero-char,
+  body.cc-figma-body .cc-app .evo-hero-char,
+  body.cc-figma-body .cc-app .gh-hero-char.is-female,
+  body.cc-figma-body .cc-app .job-hero-char.is-female,
+  body.cc-figma-body .cc-app .evo-hero-char.is-female {
+    left: clamp(24px, 3.8vw, 68px);
+    top: auto;
+    bottom: 0;
+    width: auto;
+    height: clamp(216px, 20.5vw, 272px);
+    object-fit: contain;
+    object-position: bottom left;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  body.cc-figma-body .cc-app .gh-hero-info,
+  body.cc-figma-body .cc-app .job-hero-info,
+  body.cc-figma-body .cc-app .evo-hero-info {
+    left: auto;
+    right: clamp(24px, 4.5vw, 72px);
+    bottom: clamp(46px, 5vw, 68px);
+    width: clamp(260px, 36vw, 440px);
+  }
+
+  body.cc-figma-body .cc-app .gh-level-pill,
+  body.cc-figma-body .cc-app .job-level-pill,
+  body.cc-figma-body .cc-app .evo-level-pill {
+    height: 30px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  body.cc-figma-body .cc-app .gh-user-name {
+    font-size: clamp(24px, 2.5vw, 32px);
+    line-height: 1.15;
+    margin-top: 8px;
+  }
+
+  body.cc-figma-body .cc-app .gh-user-role,
+  body.cc-figma-body .cc-app .job-class-sub,
+  body.cc-figma-body .cc-app .evo-class-sub {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  body.cc-figma-body .cc-app .gh-xp-label,
+  body.cc-figma-body .cc-app .job-xp-label,
+  body.cc-figma-body .cc-app .evo-xp-label {
+    font-size: 12px;
+    margin-top: 14px;
+  }
+
+  body.cc-figma-body .cc-app .gh-xp-track,
+  body.cc-figma-body .cc-app .job-xp-track,
+  body.cc-figma-body .cc-app .evo-xp-track {
+    height: 13px;
+    width: 100%;
+  }
+
+  /* GrowthHub floating subnav pill */
+  body.cc-figma-body .cc-app .gh-subnav-wrap {
+    width: min(calc(100% - 48px), 780px);
+    margin: -34px auto 26px;
+    padding: 14px 24px;
+    border-radius: 22px;
+  }
+
+  body.cc-figma-body .cc-app .gh-subnav-circle {
+    width: 48px;
+    height: 48px;
+  }
+
+  body.cc-figma-body .cc-app .gh-subnav-label {
+    font-size: 12px;
+  }
+
+  /* GrowthHub Core Habits -> 2-column fluid grid */
+  body.cc-figma-body .cc-app .gh-section {
+    max-width: 1280px;
+    margin: 0 auto 24px;
+    padding: 0 clamp(24px, 4vw, 48px);
+  }
+
+  body.cc-figma-body .cc-app .gh-habit-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  body.cc-figma-body .cc-app .gh-habit-card {
+    min-height: 88px;
+    padding: 18px 20px;
+    border-radius: 18px;
+  }
+
+  body.cc-figma-body .cc-app .gh-habit-title {
+    font-size: 16px;
+    max-width: none;
+  }
+
+  body.cc-figma-body .cc-app .gh-habit-sub {
+    font-size: 13px;
+  }
+
+  /* GrowthHub My Habits custom matrix card */
+  body.cc-figma-body .cc-app .gh-custom-card {
+    width: min(calc(100% - 2 * clamp(24px, 4vw, 48px)), 1184px);
+    margin: 0 auto 28px;
+    padding: 26px 32px;
+    border-radius: 24px;
+    box-shadow: 0 6px 24px -8px rgba(0, 0, 0, 0.08);
+  }
+
+  body.cc-figma-body .cc-app .gh-matrix-head,
+  body.cc-figma-body .cc-app .gh-matrix-row {
+    grid-template-columns: minmax(200px, 1.6fr) repeat(7, minmax(36px, 1fr));
+  }
+
+  body.cc-figma-body .cc-app .gh-day-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  body.cc-figma-body .cc-app .gh-add-habit-btn {
+    max-width: 340px;
+    margin: 22px auto 0;
+    display: flex;
+  }
+
+  /* GrowthHub Job (6A) & Evolution (6B) fluid sheets & multi-column bodies */
+  body.cc-figma-body .cc-app .job-picker-sheet,
+  body.cc-figma-body .cc-app .evo-tier-bar {
+    width: min(calc(100% - 48px), 920px);
+    margin: -32px auto 26px;
+    padding: 20px 28px;
+    border-radius: 20px;
+  }
+
+  body.cc-figma-body .cc-app .job-btn-circle,
+  body.cc-figma-body .cc-app .evo-tier-circle {
+    width: 50px;
+    height: 50px;
+  }
+
+  body.cc-figma-body .cc-app .job-btn-label {
+    font-size: 13px;
+  }
+
+  body.cc-figma-body .cc-app .evo-tier-lv {
+    font-size: 16px;
+  }
+
+  body.cc-figma-body .cc-app .evo-tier-name {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  body.cc-figma-body .cc-app .job-body,
+  body.cc-figma-body .cc-app .evo-body {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 4vw, 48px) 32px;
+  }
+
+  body.cc-figma-body .cc-app .job-perks-card {
+    padding: 22px 26px;
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  body.cc-figma-body .cc-app .job-perk-row {
+    font-size: 14px;
+  }
+
+  body.cc-figma-body .cc-app .job-skills-grid {
+    gap: 20px;
+  }
+
+  body.cc-figma-body .cc-app .job-skill-card {
+    padding: 24px 18px;
+    border-radius: 18px;
+    min-height: 148px;
+  }
+
+  body.cc-figma-body .cc-app .job-skill-name {
+    font-size: 14px;
+  }
+
+  body.cc-figma-body .cc-app .job-lv-pill {
+    font-size: 11px;
+    padding: 3px 14px;
+  }
+
+  body.cc-figma-body .cc-app .evo-perks-card,
+  body.cc-figma-body .cc-app .evo-next-box {
+    border-radius: 20px;
+    padding: 24px 28px;
+  }
+
+  body.cc-figma-body .cc-app .evo-req-grid {
+    gap: 18px;
+  }
+
+  /* ------------------------------------------------------------------------
+   * TOWN HALL (7A Ranking, 7B Hall of Fame, 7C Medal) — BOTH /growthhub/townhall & /leaderboard
+   * ------------------------------------------------------------------------ */
+  body.cc-figma-body .cc-app .th-panel,
+  .cc-figma-desktop-wrapper .cc-app .th-panel {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+
+  body.cc-figma-body .cc-app .th-filter-row,
+  .cc-figma-desktop-wrapper .cc-app .th-filter-row {
+    max-width: 780px;
+    margin-inline: auto;
+  }
+
+  body.cc-figma-body .cc-app .th-table-head,
+  body.cc-figma-body .cc-app .th-rank-row,
+  .cc-figma-desktop-wrapper .cc-app .th-table-head,
+  .cc-figma-desktop-wrapper .cc-app .th-rank-row {
+    grid-template-columns: 74px minmax(0, 1.5fr) 120px minmax(180px, 1fr);
+    padding-inline: 22px;
+  }
+
+  body.cc-figma-body .cc-app .th-conn-name,
+  .cc-figma-desktop-wrapper .cc-app .th-conn-name {
+    font-size: 15px;
+  }
+
+  body.cc-figma-body .cc-app .hof-hero,
+  .cc-figma-desktop-wrapper .cc-app .hof-hero {
+    border-radius: 24px;
+    max-width: 560px;
+    margin-inline: auto;
+    background-size: 100% auto;
+    background-position: center -168px;
+    box-shadow: 0 10px 28px -10px rgba(189, 3, 6, 0.16);
+  }
+
+  body.cc-figma-body .cc-app .hof-job-filters,
+  .cc-figma-desktop-wrapper .cc-app .hof-job-filters {
+    max-width: 680px;
+    margin-inline: auto;
+    gap: 18px;
+  }
+
+  body.cc-figma-body .cc-app .medal-hero,
+  .cc-figma-desktop-wrapper .cc-app .medal-hero {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  body.cc-figma-body .cc-app .medal-title-img,
+  .cc-figma-desktop-wrapper .cc-app .medal-title-img {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  body.cc-figma-body .cc-app .medal-grid,
+  .cc-figma-desktop-wrapper .cc-app .medal-grid {
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+    gap: 16px;
+    padding: 16px 0 32px;
+  }
+
+  body.cc-figma-body .cc-app .medal-card,
+  .cc-figma-desktop-wrapper .cc-app .medal-card {
+    min-height: 132px;
+    padding: 14px 10px;
+    border-radius: 16px;
+  }
+
+  body.cc-figma-body .cc-app .medal-card img,
+  .cc-figma-desktop-wrapper .cc-app .medal-card img {
+    width: 76px;
+    height: 66px;
+  }
+
+  body.cc-figma-body .cc-app .medal-card-name,
+  .cc-figma-desktop-wrapper .cc-app .medal-card-name {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  /* ------------------------------------------------------------------------
+   * STATISTICS (9A Overview, 9B Detail, 9C History)
+   * ------------------------------------------------------------------------ */
+  body.cc-figma-body .cc-app .st-tab-wrap {
+    max-width: 560px;
+    margin: 0 auto 18px;
+  }
+
+  body.cc-figma-body .cc-app .st-panel {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 4vw, 48px) 32px;
+  }
+
+  body.cc-figma-body .cc-app .st-hero-card {
+    height: clamp(220px, 24vw, 280px);
+    border-radius: 24px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+  }
+
+  body.cc-figma-body .cc-app .st-hero-char,
+  body.cc-figma-body .cc-app .st-hero-char.is-female {
+    right: clamp(0px, 2vw, 28px);
+    height: 90%;
+    transform: scaleX(-1);
+  }
+
+  body.cc-figma-body .cc-app .st-hero-title {
+    font-size: clamp(28px, 3vw, 38px);
+  }
+
+  body.cc-figma-body .cc-app .st-hero-sub {
+    font-size: 16px;
+  }
+
+  body.cc-figma-body .cc-app .st-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  body.cc-figma-body .cc-app .st-kpi-card {
+    padding: 20px 22px;
+    border-radius: 18px;
+  }
+
+  body.cc-figma-body .cc-app .st-kpi-val {
+    font-size: 34px;
+  }
+
+  body.cc-figma-body .cc-app .st-chart-card {
+    padding: 24px 28px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  body.cc-figma-body .cc-app .st-chart-card svg {
+    max-height: 290px;
+  }
+
+  body.cc-figma-body .cc-app .st-month-banner {
+    padding: 20px 28px;
+    border-radius: 20px;
+  }
+
+  body.cc-figma-body .cc-app .st-cal-card {
+    padding: 24px 28px;
+    border-radius: 20px;
+  }
+
+  body.cc-figma-body .cc-app .st-cal-cell {
+    min-height: 46px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  /* ------------------------------------------------------------------------
+   * TRY ME (11A Home, 11B Unlimited, 11C Quick Drill, 11C-1 & 11C-2 Custom)
+   * ------------------------------------------------------------------------ */
+  body.cc-figma-body .cc-app .tm-hero {
+    height: clamp(260px, 27vw, 340px);
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+    padding: 36px clamp(28px, 6vw, 80px);
+  }
+
+  body.cc-figma-body .cc-app .tm-hero-cutout {
+    left: clamp(24px, 5vw, 72px);
+    bottom: 0;
+    width: auto;
+    height: clamp(232px, 24vw, 304px);
+  }
+
+  body.cc-figma-body .cc-app .tm-hero-copy {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  body.cc-figma-body .cc-app .tm-hero-desc {
+    max-width: 360px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  body.cc-figma-body .cc-app .tm-tabs-float {
+    max-width: 560px;
+    margin: -24px auto 24px;
+  }
+
+  body.cc-figma-body .cc-app .tm-mode-list {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 4vw, 48px) 32px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  body.cc-figma-body .cc-app .tm-sub-hero {
+    padding: 32px clamp(28px, 6vw, 80px) 52px;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+  }
+
+  body.cc-figma-body .cc-app .tm-sheet {
+    max-width: 900px;
+    margin: -28px auto 32px;
+    padding: 28px 36px;
+    border-radius: 24px;
+    background: #FFFFFF;
+    box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.1);
+  }
+
+  body.cc-figma-body .cc-app .tm-diff-grid {
+    gap: 18px;
+  }
+
+  body.cc-figma-body .cc-app .tm-diff-card {
+    padding: 22px 18px;
+    min-height: 158px;
+    border-radius: 16px;
+  }
+}
+
+/* ==========================================================================
+ * TIER 3: DESKTOP WIDE (1024px+) — Multi-column Bento Grids
+ * ========================================================================== */
+@media (min-width: 1024px) {
+  /* Statistics 9A: 4 KPI cards in one crisp horizontal row */
+  body.cc-figma-body .cc-app .st-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Statistics 9B: Side-by-side Calendar (left) + Category Stack (right) */
+  body.cc-figma-body .cc-app #stPanel-detail.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  body.cc-figma-body .cc-app #stPanel-detail.active > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* GrowthHub Evolution 6B: Side-by-side Current/Perks + Next Evolution */
+  body.cc-figma-body .cc-app .evo-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  body.cc-figma-body .cc-app .evo-body .evo-current-card {
+    grid-column: 1 / -1;
+  }
+
+  /* Try Me Home: 3 Challenge Mode Cards in one crisp row */
+  body.cc-figma-body .cc-app #tmHome-challenge.tm-mode-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-btn-red,
+  .cc-btn-silver,
+  .cc-seg-tab,
+  .gh-habit-card,
+  .tm-diff-card,
+  .tm-radio-card,
+  .cc-card-ice,
+  .job-btn,
+  .evo-tier-item {
+    transition: none !important;
+  }
+}

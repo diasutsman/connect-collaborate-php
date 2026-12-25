@@ -1,0 +1,747 @@
+/* ==========================================================================
+   Connect Collaborate - COMA (Connect Monthly Award)
+   1:1 Figma Mobile Design + Fluid Responsive Desktop Shell (>=769px)
+   ========================================================================== */
+
+body.cc-coma-body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #F4F4F4 !important;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  color: #111111;
+  overflow-x: hidden !important;
+}
+
+body.cc-coma-body * {
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  body.cc-coma-body .cc-figma-desktop-wrapper > .main-header,
+  body.cc-coma-body .cc-figma-desktop-wrapper > .main-sidebar,
+  body.cc-coma-body .cc-figma-desktop-wrapper > .control-sidebar,
+  body.cc-coma-body .cc-secondary-bottom-nav,
+  body.cc-coma-body .main-footer .icon-grid2,
+  body.cc-coma-body .floating-wrapper {
+    display: none !important;
+  }
+
+  body.cc-coma-body .cc-figma-desktop-wrapper,
+  body.cc-coma-body .cc-figma-desktop-wrapper > .content-wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #F4F4F4 !important;
+    min-height: 100dvh !important;
+    width: 100% !important;
+  }
+}
+
+.cc-cm-shell {
+  width: 100%;
+  min-height: 100dvh;
+  background: #F4F4F4;
+  padding-bottom: calc(104px + var(--cc-nav-safe-bottom, min(env(safe-area-inset-bottom, 0px), 16px)));
+}
+
+/* ==================== CURVED CRIMSON WAVE HERO ==================== */
+.cc-cm-hero {
+  position: relative;
+  width: 100%;
+  padding: 20px 22px 44px;
+  background-color: #8F0002;
+  background-image: linear-gradient(180deg, rgba(118, 0, 2, 0.36) 0%, rgba(168, 0, 3, 0.14) 55%, rgba(120, 0, 2, 0.34) 100%),
+                    url('../img/figma/hero_red_wave.png');
+  background-size: cover;
+  background-position: center 62%;
+  border-radius: 0 0 50% 50% / 0 0 32px 32px;
+  color: #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(143, 0, 2, 0.24);
+}
+
+.cc-cm-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.cc-cm-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.cc-cm-hero-back {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  color: #FFFFFF !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+  transition: background 0.15s ease;
+}
+
+.cc-cm-hero-back:hover {
+  background: rgba(255, 255, 255, 0.30);
+}
+
+.cc-cm-podium-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  transition: background 0.15s ease;
+}
+
+.cc-cm-podium-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cc-cm-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.cc-cm-trophy-hero {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  color: #FFFFFF;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.24));
+}
+
+.cc-cm-word-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 18px 6px 16px;
+  border-radius: 9px;
+  background: linear-gradient(125deg, #FF3B3E 0%, #B80003 58%, #520002 100%);
+  transform: skewX(-10deg);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
+}
+
+.cc-cm-word-badge span {
+  display: inline-block;
+  transform: skewX(10deg);
+  font-size: clamp(28px, 7.8vw, 35px);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 1px;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.cc-cm-subtitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
+  margin: 6px 0 0 2px;
+  line-height: 1.35;
+}
+
+/* ==================== CONTENT CONTAINER ==================== */
+.cc-cm-content {
+  max-width: 1040px;
+  margin: 16px auto 0;
+  padding: 0 14px;
+}
+
+/* ==================== PERIOD SWITCHER PILL BAR ==================== */
+.cc-cm-date-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 6px 10px;
+  min-height: 44px;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  margin-bottom: 14px;
+}
+
+.cc-cm-date-nav {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #111111 !important;
+  text-decoration: none !important;
+  transition: background 0.14s ease;
+  flex-shrink: 0;
+}
+
+.cc-cm-date-nav:hover {
+  background: #F3F4F6;
+}
+
+.cc-cm-date-nav.is-disabled {
+  opacity: 0.26;
+  pointer-events: none;
+}
+
+.cc-cm-date-center {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  color: #BD0306;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cc-cm-date-center:hover {
+  background: #FFF5F5;
+}
+
+.cc-cm-date-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ==================== 12-CARD AWARD GRID (3x4 MOBILE / 4x3 DESKTOP) ==================== */
+.cc-cm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.cc-cm-card {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  border-radius: 14px;
+  padding: 9px 7px 8px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cc-cm-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+}
+
+.cc-cm-card:active {
+  transform: scale(0.985);
+}
+
+.cc-cm-card-head {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  min-height: 28px;
+  margin-bottom: 6px;
+}
+
+.cc-cm-card-ico {
+  width: 16px;
+  height: 16px;
+  color: #BD0306;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cc-cm-card-ico svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.cc-cm-card-titles {
+  min-width: 0;
+  flex: 1;
+}
+
+.cc-cm-card-title {
+  font-size: 9.4px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.18;
+  letter-spacing: -0.15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-cm-card-sub {
+  font-size: 7.4px;
+  font-weight: 500;
+  color: #4B5563;
+  line-height: 1.2;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-cm-avatar-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.cc-cm-photo-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #C7DEE8;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.cc-cm-photo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+.cc-cm-initials {
+  font-size: 21px;
+  font-weight: 800;
+  color: #1F4557;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.cc-cm-top1-pill {
+  position: relative;
+  z-index: 2;
+  margin-top: -11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 2.5px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #E62427 0%, #B20205 100%);
+  color: #FFFFFF;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  line-height: 1.15;
+  box-shadow: 0 2px 6px rgba(189, 3, 6, 0.32);
+  white-space: nowrap;
+}
+
+.cc-cm-top1-pill.is-empty {
+  background: #9CA3AF;
+  box-shadow: none;
+}
+
+.cc-cm-name-pill {
+  width: 100%;
+  margin-top: 7px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  background: #F1F2F4;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==================== TENTANG COMA CARD ==================== */
+.cc-cm-about-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  margin-top: 14px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.cc-cm-about-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+}
+
+.cc-cm-about-ico {
+  width: 30px;
+  height: 30px;
+  color: #BD0306;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cc-cm-about-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.cc-cm-about-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #111111;
+  line-height: 1.2;
+}
+
+.cc-cm-about-sub {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #4B5563;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.cc-cm-about-chev {
+  color: #111111;
+  flex-shrink: 0;
+}
+
+/* ==================== DETAIL & TENTANG COMA MODAL ==================== */
+.cc-cm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(15, 23, 42, 0.54);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 12px 20px;
+}
+
+.cc-cm-modal-backdrop.is-open {
+  display: flex;
+}
+
+.cc-cm-modal-sheet {
+  width: 100%;
+  max-width: 460px;
+  max-height: 84dvh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border-radius: 22px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28);
+}
+
+.cc-cm-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cc-cm-modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cc-cm-modal-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #FFF1F1;
+  color: #BD0306;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cc-cm-modal-ico svg {
+  width: 19px;
+  height: 19px;
+}
+
+.cc-cm-modal-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #111111;
+  line-height: 1.2;
+}
+
+.cc-cm-modal-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #BD0306;
+  margin-top: 2px;
+}
+
+.cc-cm-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #F3F4F6;
+  color: #374151;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cc-cm-modal-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4B5563;
+  margin: 0 0 14px;
+}
+
+.cc-cm-podium-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cc-cm-podium-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: #F8F9FA;
+  border: 1px solid #ECEEF1;
+}
+
+.cc-cm-podium-row.is-rank-1 {
+  background: #FFF5F5;
+  border-color: #FECACA;
+}
+
+.cc-cm-podium-rank {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #111111;
+  background: #E5E7EB;
+  flex-shrink: 0;
+}
+
+.cc-cm-podium-rank.is-1 {
+  background: linear-gradient(160deg, #F5C731 0%, #C89304 100%);
+}
+
+.cc-cm-podium-rank.is-2 {
+  background: linear-gradient(160deg, #E2E8F0 0%, #B4BEC9 100%);
+}
+
+.cc-cm-podium-rank.is-3 {
+  background: linear-gradient(160deg, #D98544 0%, #A24F17 100%);
+  color: #FFFFFF;
+}
+
+.cc-cm-podium-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #C7DEE8;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #1F4557;
+  flex-shrink: 0;
+}
+
+.cc-cm-podium-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.cc-cm-podium-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cc-cm-podium-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-cm-podium-scope {
+  font-size: 10.5px;
+  color: #6B7280;
+  margin-top: 1px;
+}
+
+.cc-cm-podium-metric {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #BD0306;
+  white-space: nowrap;
+}
+
+.cc-cm-about-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cc-cm-about-item {
+  background: #F8F9FA;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 11px;
+  color: #374151;
+}
+
+.cc-cm-about-item strong {
+  display: block;
+  color: #111111;
+  font-size: 11.5px;
+  margin-bottom: 2px;
+}
+
+/* ==================== DESKTOP & IPAD FLUID ENHANCEMENTS (>=769px) ==================== */
+@media (min-width: 769px) {
+  body.cc-coma-body .cc-figma-desktop-wrapper > .content-wrapper {
+    background: #F4F4F4 !important;
+    padding: 0 0 40px !important;
+  }
+
+  .cc-cm-shell {
+    padding-bottom: 32px;
+    min-height: calc(100vh - 72px);
+  }
+
+  .cc-cm-hero {
+    padding: 28px 36px 52px;
+    border-radius: 0 0 42% 42% / 0 0 36px 36px;
+  }
+
+  .cc-cm-content {
+    margin-top: -22px;
+    padding: 0 28px;
+    position: relative;
+    z-index: 4;
+  }
+
+  .cc-cm-date-bar {
+    padding: 8px 16px;
+    min-height: 50px;
+    margin-bottom: 18px;
+  }
+
+  .cc-cm-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .cc-cm-card {
+    padding: 14px 12px 12px;
+    border-radius: 16px;
+  }
+
+  .cc-cm-card-head {
+    min-height: 34px;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+
+  .cc-cm-card-ico,
+  .cc-cm-card-ico svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cc-cm-card-title {
+    font-size: 12.5px;
+  }
+
+  .cc-cm-card-sub {
+    font-size: 10px;
+  }
+
+  .cc-cm-photo-circle {
+    width: 88px;
+    height: 88px;
+  }
+
+  .cc-cm-initials {
+    font-size: 26px;
+  }
+
+  .cc-cm-top1-pill {
+    font-size: 10px;
+    padding: 3px 13px;
+    margin-top: -12px;
+  }
+
+  .cc-cm-name-pill {
+    margin-top: 10px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+  }
+
+  .cc-cm-modal-backdrop {
+    align-items: center;
+  }
+}

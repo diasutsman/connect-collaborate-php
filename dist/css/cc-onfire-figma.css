@@ -1,0 +1,519 @@
+/* ==========================================================================
+   Connect Collaborate — ON FIRE (Momentum, Pencapaian dan Para Achiever)
+   1:1 Figma Mobile Design (ON FIRE.png) + Fluid Desktop Shell (>=769px)
+   ========================================================================== */
+
+body.cc-onfire-body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #F4F4F4 !important;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  color: #111111;
+  overflow-x: hidden !important;
+}
+
+body.cc-onfire-body * {
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  body.cc-onfire-body .cc-figma-desktop-wrapper > .main-header,
+  body.cc-onfire-body .cc-figma-desktop-wrapper > .main-sidebar,
+  body.cc-onfire-body .cc-figma-desktop-wrapper > .control-sidebar,
+  body.cc-onfire-body .cc-secondary-bottom-nav,
+  body.cc-onfire-body .main-footer .icon-grid2,
+  body.cc-onfire-body .floating-wrapper {
+    display: none !important;
+  }
+
+  body.cc-onfire-body .cc-figma-desktop-wrapper,
+  body.cc-onfire-body .cc-figma-desktop-wrapper > .content-wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #F4F4F4 !important;
+    min-height: 100dvh !important;
+    width: 100% !important;
+  }
+}
+
+.cc-of-shell {
+  width: 100%;
+  min-height: 100dvh;
+  background: #F4F4F4;
+  padding-bottom: calc(104px + var(--cc-nav-safe-bottom, min(env(safe-area-inset-bottom, 0px), 16px)));
+}
+
+/* ==================== CURVED CRIMSON WAVE HERO ==================== */
+.cc-of-hero {
+  position: relative;
+  width: 100%;
+  padding: 20px 22px 46px;
+  background-color: #8F0002;
+  background-image: linear-gradient(180deg, rgba(118, 0, 2, 0.36) 0%, rgba(168, 0, 3, 0.14) 55%, rgba(120, 0, 2, 0.34) 100%),
+                    url('../img/figma/hero_red_wave.png');
+  background-size: cover;
+  background-position: center 62%;
+  border-radius: 0 0 50% 50% / 0 0 32px 32px;
+  color: #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(143, 0, 2, 0.24);
+}
+
+.cc-of-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.cc-of-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cc-of-hero-back {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  color: #FFFFFF !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+  transition: background 0.15s ease;
+}
+
+.cc-of-hero-back:hover {
+  background: rgba(255, 255, 255, 0.30);
+}
+
+.cc-of-podium-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  transition: background 0.15s ease, transform 0.14s ease;
+}
+
+.cc-of-podium-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cc-of-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.cc-of-flame-svg {
+  width: 44px;
+  height: 48px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22));
+}
+
+.cc-of-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1;
+}
+
+.cc-of-word-on {
+  font-size: clamp(28px, 7.6vw, 34px);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  color: #FFFFFF;
+}
+
+.cc-of-word-fire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 14px 5px 12px;
+  border-radius: 8px;
+  background: linear-gradient(125deg, #FF3B3E 0%, #B80003 58%, #520002 100%);
+  transform: skewX(-10deg);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
+}
+
+.cc-of-word-fire span {
+  display: inline-block;
+  transform: skewX(10deg);
+  font-size: clamp(28px, 7.6vw, 34px);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.6px;
+  color: #FFFFFF;
+}
+
+.cc-of-subtitle {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+  margin: 4px 0 0 4px;
+  line-height: 1.4;
+}
+
+/* ==================== MAIN WHITE RANKING CARD ==================== */
+.cc-of-content {
+  max-width: 960px;
+  margin: 18px auto 0;
+  padding: 0 16px;
+}
+
+.cc-of-kpi-strip {
+  display: none;
+}
+
+.cc-of-card {
+  background: #FFFFFF;
+  border-radius: 22px;
+  padding: 16px 14px 18px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+.cc-of-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.cc-of-trophy-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #BD0306;
+}
+
+.cc-of-campaign-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4B5563;
+  display: none;
+}
+
+.cc-of-date-pill-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  background: linear-gradient(276deg, #E22528 3.22%, #BD0306 61.69%);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(189, 3, 6, 0.25);
+  cursor: pointer;
+}
+
+.cc-of-date-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Ranking Rows */
+.cc-of-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cc-of-row {
+  display: grid;
+  grid-template-columns: 28px 34px minmax(0, 1fr) 114px;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 2px;
+}
+
+.cc-of-rank-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #111111;
+  background: #E5E7EB;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.cc-of-rank-dot.is-rank-1 {
+  background: linear-gradient(160deg, #F5C731 0%, #C89304 100%);
+  color: #111111;
+}
+
+.cc-of-rank-dot.is-rank-2 {
+  background: linear-gradient(160deg, #E2E8F0 0%, #B4BEC9 100%);
+  color: #111111;
+}
+
+.cc-of-rank-dot.is-rank-3 {
+  background: linear-gradient(160deg, #D98544 0%, #A24F17 100%);
+  color: #111111;
+}
+
+.cc-of-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 1.5px solid #111111;
+  background: #FFFFFF;
+}
+
+.cc-of-avatar-svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+  color: #111111;
+  flex-shrink: 0;
+}
+
+.cc-of-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ACHIEVED Gold Crown Laurel Pill (Exact Figma ON FIRE.png match) */
+.cc-of-achieved-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 114px;
+  height: 25px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFF4B8 0%, #FAD45B 48%, #E1A216 100%);
+  border: 1.5px solid #C88A07;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 2px 6px rgba(200, 138, 7, 0.28);
+  color: #1A1200;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+}
+
+.cc-of-laurel-l,
+.cc-of-laurel-r {
+  position: absolute;
+  top: 50%;
+  width: 13px;
+  height: 24px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.cc-of-laurel-l {
+  left: -4px;
+}
+
+.cc-of-laurel-r {
+  right: -4px;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+/* Red Progress Bar Pill (1%..99%) */
+.cc-of-bar-track {
+  width: 114px;
+  height: 22px;
+  border-radius: 999px;
+  background: #D9D9D9;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.cc-of-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FF4043 0%, #C70407 58%, #980002 100%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  min-width: 34px;
+}
+
+.cc-of-bar-pct {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 0% Grey Pill */
+.cc-of-bar-zero {
+  width: 114px;
+  height: 22px;
+  border-radius: 999px;
+  background: #D9D9D9;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 11px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #111111;
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-of-more-wrap {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.cc-of-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: #FFECEC;
+  color: #BD0306 !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+
+.cc-of-empty {
+  text-align: center;
+  padding: 36px 16px;
+  color: #6B7280;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+/* ==================== DESKTOP & IPAD FLUID ENHANCEMENTS (>=769px) ==================== */
+@media (min-width: 769px) {
+  body.cc-onfire-body .cc-figma-desktop-wrapper > .content-wrapper {
+    background: #F4F4F4 !important;
+    padding: 0 0 40px !important;
+  }
+
+  .cc-of-shell {
+    padding-bottom: 32px;
+    min-height: calc(100vh - 72px);
+  }
+
+  .cc-of-hero {
+    padding: 28px 36px 52px;
+    border-radius: 0 0 42% 42% / 0 0 36px 36px;
+  }
+
+  .cc-of-content {
+    margin-top: -22px;
+    padding: 0 28px;
+    position: relative;
+    z-index: 4;
+  }
+
+  .cc-of-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .cc-of-kpi-box {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(15, 23, 42, 0.05);
+  }
+
+  .cc-of-kpi-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+
+  .cc-of-kpi-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: #111111;
+    line-height: 1.1;
+  }
+
+  .cc-of-kpi-val.is-red {
+    color: #BD0306;
+  }
+
+  .cc-of-campaign-tag {
+    display: inline-block;
+  }
+
+  .cc-of-card {
+    padding: 22px 26px 26px;
+  }
+
+  .cc-of-row {
+    grid-template-columns: 36px 40px minmax(0, 1fr) 156px;
+    gap: 14px;
+    padding: 7px 8px;
+    border-radius: 12px;
+    transition: background 0.14s ease;
+  }
+
+  .cc-of-row:hover {
+    background: #FAFAFA;
+  }
+
+  .cc-of-name {
+    font-size: 14.5px;
+  }
+
+  .cc-of-achieved-badge,
+  .cc-of-bar-track,
+  .cc-of-bar-zero {
+    width: 156px;
+    height: 26px;
+  }
+
+  .cc-of-achieved-badge {
+    font-size: 11px;
+  }
+
+  .cc-of-bar-pct,
+  .cc-of-bar-zero {
+    font-size: 11.5px;
+  }
+}

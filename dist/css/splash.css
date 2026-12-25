@@ -1,0 +1,55 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* Splash Screen Styles */
+#splash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #C40000; /* Red Background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column; /* Ensure content is vertically aligned */
+    z-index: 9999;
+    color: white;
+    text-align: center;
+}
+
+/* Splash Image Styles */
+.splash-image {
+    width: 60%; /* Responsive size for mobile devices */
+    max-width: 300px; /* Max size for larger screens */
+    height: auto; /* Keep aspect ratio */
+    margin-bottom: 20px; /* Space below the image */
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.splash-content {
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Main Content Hidden by Default */
+.hidden {
+    display: none;
+}}

@@ -1,0 +1,223 @@
+/* ==========================================================================
+ * Connect Collaborate | Global Figma Form Controls
+ * One consistent outlined input style for every legacy AdminLTE form
+ * (.form__input, bare inputs/selects/textareas inside forms, .form-control).
+ * Figma tokens: Montserrat, 1.5px #D9D9D9 outline, 14px radius, 48px height,
+ * red #BD0306 focus ring, solid black caret. Legacy inline styles are overridden on purpose.
+ * Figma-native screens (.cc-app) and controls (cc-* classes) are untouched.
+ * ========================================================================== */
+
+:root {
+  --cc-field-h: 48px;
+  --cc-field-radius: 14px;
+  --cc-field-border: #D9D9D9;
+  --cc-field-border-hover: #BDBDBD;
+  --cc-field-focus: #BD0306;
+  --cc-field-caret: #000000;
+  --cc-field-ring: rgba(189, 3, 6, 0.12);
+  --cc-field-text: #111111;
+  --cc-field-muted: #6B7280;
+  --cc-field-placeholder: #9CA3AF;
+  --cc-field-disabled-bg: #F4F4F5;
+  --cc-field-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+/* --- Text-like fields, selects, textareas -------------------------------- */
+:is(
+  input.form__input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+  select.form__input,
+  textarea.form__input,
+  .content-wrapper form :is(
+    input:not([type]),
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"],
+    input[type="password"], input[type="search"], input[type="url"], input[type="date"],
+    input[type="time"], input[type="datetime-local"], input[type="month"],
+    select:not([multiple]),
+    textarea
+  )
+):not([class*="cc-"]):not(.cc-app *) {
+  box-sizing: border-box !important;
+  display: block;
+  max-width: 100% !important;
+  min-height: var(--cc-field-h) !important;
+  margin: 0 0 4px !important;
+  padding: 12px 16px !important;
+  background-color: #FFFFFF !important;
+  border: 1.5px solid var(--cc-field-border) !important;
+  border-radius: var(--cc-field-radius) !important;
+  box-shadow: none !important;
+  outline: none !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  color: var(--cc-field-text) !important;
+  -webkit-text-fill-color: var(--cc-field-text);
+  caret-color: var(--cc-field-caret) !important;
+  cursor: text;
+  transition: border-color 140ms ease, box-shadow 160ms ease, background-color 140ms ease;
+}
+
+:is(textarea.form__input, .content-wrapper form textarea):not([class*="cc-"]):not(.cc-app *) {
+  min-height: 96px !important;
+  resize: vertical;
+}
+
+/* Native select: custom chevron instead of the grey OS fill */
+:is(select.form__input, .content-wrapper form select:not([multiple])):not([class*="cc-"]):not(.cc-app *) {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  padding-right: 42px !important;
+  background-image: var(--cc-field-chevron) !important;
+  background-repeat: no-repeat !important;
+  background-position: right 16px center !important;
+  background-size: 14px 14px !important;
+  cursor: pointer;
+}
+
+/* Placeholder */
+:is(.form__input, .content-wrapper form input, .content-wrapper form textarea, .content-wrapper .form-control):not(.cc-app *)::placeholder {
+  color: var(--cc-field-placeholder) !important;
+  -webkit-text-fill-color: var(--cc-field-placeholder);
+  font-weight: 400;
+  opacity: 1;
+}
+
+/* Hover */
+:is(
+  .form__input:not([type="file"]),
+  .content-wrapper form :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="hidden"]), select, textarea)
+):not([class*="cc-"]):not(.cc-app *):not(:focus):not(:disabled):not([readonly]):hover {
+  border-color: var(--cc-field-border-hover) !important;
+}
+
+/* Focus: red outline + soft ring (caret stays solid black for contrast) */
+:is(
+  .form__input,
+  .content-wrapper form :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea)
+):not([class*="cc-"]):not(.cc-app *):focus,
+.content-wrapper .form-control:not(.cc-app *):focus {
+  border-color: var(--cc-field-focus) !important;
+  box-shadow: 0 0 0 3px var(--cc-field-ring) !important;
+  outline: none !important;
+}
+
+/* Readonly / disabled */
+:is(
+  .form__input[readonly], .form__input:disabled,
+  .content-wrapper form :is(input[readonly], input:disabled, select:disabled, textarea[readonly], textarea:disabled)
+):not([class*="cc-"]):not(.cc-app *) {
+  background-color: var(--cc-field-disabled-bg) !important;
+  color: var(--cc-field-muted) !important;
+  -webkit-text-fill-color: var(--cc-field-muted);
+  cursor: not-allowed;
+}
+
+/* Chrome autofill keeps the white surface */
+:is(.form__input, .content-wrapper form input):not(.cc-app *):-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  -webkit-text-fill-color: var(--cc-field-text) !important;
+}
+
+:is(.form__input, .content-wrapper form input)[type="date"]:not(.cc-app *)::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+/* --- File inputs: dashed surface + red pill button ----------------------- */
+:is(input.form__input[type="file"], .content-wrapper form input[type="file"]):not([class*="cc-"]):not(.cc-app *):not(.d_none):not(.file-input) {
+  box-sizing: border-box !important;
+  display: block;
+  max-width: 100% !important;
+  margin: 0 0 4px !important;
+  padding: 10px 12px !important;
+  background: #FAFAFA !important;
+  border: 1.5px dashed var(--cc-field-border) !important;
+  border-radius: var(--cc-field-radius) !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 13px !important;
+  color: #374151 !important;
+  cursor: pointer;
+}
+
+:is(input.form__input[type="file"], .content-wrapper form input[type="file"]):not([class*="cc-"]):not(.cc-app *):not(.d_none):not(.file-input)::file-selector-button {
+  margin-right: 12px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #BD0306;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* --- Bootstrap .form-control parity ------------------------------------- */
+.content-wrapper .form-control:not(.cc-app *) {
+  color: var(--cc-field-text);
+  caret-color: var(--cc-field-caret) !important;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* --- Legacy field labels (.headline / .headline2) inside forms ----------- */
+form :is(b, label, span).headline,
+form :is(b, label, span).headline2 {
+  display: block;
+  margin: 0 0 8px !important;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px !important;
+  font-weight: 700;
+  color: var(--cc-field-text);
+  line-height: 1.3;
+}
+
+/* Wrapper divs right after a label carry stray inline margins; normalize */
+form :is(b, label, span):is(.headline, .headline2) + div {
+  margin: 0 !important;
+}
+
+/* Section sub-headings inside legacy forms (e.g. "Budget", "Appointment") */
+form p.headline {
+  clear: both;
+  margin: 22px 15px 0 !important;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px !important;
+  font-weight: 800;
+  color: var(--cc-field-text);
+}
+
+/* --- Mobile: full-width fields, iOS no-zoom font size ------------------- */
+@media (max-width: 768px) {
+  :is(
+    .form__input:not([type="checkbox"]):not([type="radio"]),
+    .content-wrapper form :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]), select, textarea)
+  ):not([class*="cc-"]):not(.cc-app *) {
+    width: 100% !important;
+    font-size: 16px !important;
+  }
+}
+
+/* --- Safety net: every text field in the app shows a visible caret ------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+textarea,
+[contenteditable="true"] {
+  caret-color: #000000;
+}
+
+/* --- Global centering for legacy form Submit/Next button wrappers ------- */
+.content-wrapper form .pull-right:has(> button.btn-start, > a > button.btn-start, > button[type="submit"], > a > button[type="submit"]) {
+  float: none !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin: 24px 0 12px !important;
+  padding: 0 !important;
+}
+
+.content-wrapper form .pull-right:has(> button.btn-start, > a > button.btn-start, > button[type="submit"], > a > button[type="submit"]) button.btn-start {
+  margin: 0 !important;
+  padding: 10px 44px !important;
+}

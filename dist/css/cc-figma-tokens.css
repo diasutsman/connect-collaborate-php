@@ -1,0 +1,958 @@
+﻿/* ==========================================================================
+   Connect Collaborate — Exact Figma Design Token System (402px Mobile-First)
+   Source of Truth: Connect Collaborate New Design (Copy).fig (Kiwi v110)
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --cc-font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cc-font-nav: 'Inter', 'Montserrat', sans-serif;
+
+  /* Core Brand Palette (Exact Figma Hex Tokens) */
+  --cc-red-primary: #BD0306;
+  --cc-red-bright: #E22528;
+  --cc-red-vivid: #FF4043;
+  --cc-red-icon: #D50200;
+  --cc-red-progress: #D81C1F;
+  --cc-red-badge: #C4090C;
+  --cc-red-ring: #B20000;
+  --cc-red-nav: #BE202F;
+  --cc-red-dark: #560002;
+  --cc-red-deep: #680002;
+
+  /* Gradients (Exact Figma Linear Angles & Stops) */
+  --cc-grad-cta: linear-gradient(276deg, #E22528 3.22%, #BD0306 61.69%);
+  --cc-grad-pill: linear-gradient(196deg, #FF4043 8%, #BD0306 68.6%);
+  --cc-grad-tab-pill: linear-gradient(228deg, #FF4043 18.3%, #BD0306 50.4%);
+  --cc-grad-reward: linear-gradient(223deg, #FF4043 17.8%, #BD0306 38.2%, #560002 59.5%);
+  --cc-grad-project: linear-gradient(125.5deg, #FF4043 10.2%, #BD0306 39.1%, #680002 74.8%);
+  --cc-grad-silver: linear-gradient(186.06deg, #F2F2F2 0.66%, #C8C8C8 56.31%);
+  --cc-grad-gray-circle: linear-gradient(180deg, #C8C8C8 0%, #626262 100%);
+  --cc-grad-yellow: linear-gradient(274.5deg, #FFEB85 3.22%, #F8CA12 61.69%);
+  --cc-grad-ice-card: linear-gradient(180deg, #FFFFFF 0%, #EEF8FF 100%);
+  --cc-grad-ice-tile: linear-gradient(180deg, #FFFFFF 0%, #E2EEFF 100%);
+  --cc-grad-page: linear-gradient(169.18deg, #FFFFFF 60.95%, #F2F2F2 100%);
+  --cc-grad-exp-text: linear-gradient(90deg, #FEC130 0%, #FFCD49 100%);
+
+  /* Semantic Surfaces & States */
+  --cc-bg-white: #FFFFFF;
+  --cc-bg-canvas: #F4F4F4;
+  --cc-bg-muted: #F2F2F2;
+  --cc-bg-soft: #F7F7F7;
+  --cc-bg-pink-soft: #FFECEC;
+  --cc-bg-pink-card: #FEE9EE;
+  --cc-bg-pink-tint: #FFDFDF;
+  --cc-bg-rose-kpi: #FBECEC;
+  --cc-bg-cream: #FDF7E8;
+  --cc-bg-amber-soft: #FDF6DF;
+  --cc-bg-mint-soft: #EBF6EB;
+  --cc-bg-green-light: #C9FFD6;
+  --cc-green-pill: #A5FFBA;
+  --cc-green-text: #008905;
+  --cc-green-check: #0D914B;
+  --cc-green-strong: #009623;
+  --cc-amber-bar: #EDA200;
+  --cc-gold: #F5B801;
+  --cc-track-gray: #D9D9D9;
+  --cc-border-input: #999999;
+  --cc-text-primary: #000000;
+  --cc-text-dark: #010101;
+  --cc-text-muted: #646464;
+  --cc-text-subtle: #ADADAD;
+
+  /* Radii & Shadows */
+  --cc-r-pill: 22px;
+  --cc-r-tab: 29px;
+  --cc-r-card: 15px;
+  --cc-r-card-sm: 11px;
+  --cc-r-card-lg: 22px;
+  --cc-shadow-card: -1px 2px 8.9px -1px rgba(0, 0, 0, 0.25);
+  --cc-shadow-soft: 0 3px 13.3px -5px rgba(0, 0, 0, 0.25);
+  --cc-shadow-pill: 0 4px 4px -3px rgba(0, 0, 0, 0.25);
+  --cc-shadow-tile: 0 0 6.2px -1px rgba(0, 0, 0, 0.25);
+  --cc-shadow-medal: 0 7px 14.4px -3px rgba(0, 0, 0, 0.25);
+  --cc-shadow-nav: 0 -14px 44.8px -4px rgba(0, 0, 0, 0.15);
+}
+
+/* Base Mobile Shell — scoped strictly to cc-figma classes so AdminLTE Desktop (>=769px) is untouched */
+html.cc-figma-html, body.cc-figma-body {
+  margin: 0;
+  padding: 0;
+  background: #ECEEF2;
+  font-family: var(--cc-font-sans);
+  color: var(--cc-text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.cc-app {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--cc-bg-white);
+  position: relative;
+  overflow-x: hidden;
+  box-shadow: 0 0 32px rgba(0, 0, 0, 0.08);
+  font-family: var(--cc-font-sans);
+}
+
+.cc-app *, .cc-app *::before, .cc-app *::after,
+body.cc-figma-body *, body.cc-figma-body *::before, body.cc-figma-body *::after,
+.cc-modal-backdrop, .cc-modal-backdrop *, .cc-modal-backdrop *::before, .cc-modal-backdrop *::after,
+.cc-modal-sheet, .cc-modal-sheet *, .cc-modal-sheet *::before, .cc-modal-sheet *::after {
+  box-sizing: border-box;
+}
+
+.cc-app a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.cc-app.cc-has-nav {
+  padding-bottom: calc(96px + var(--cc-nav-safe-bottom, min(env(safe-area-inset-bottom, 0px), 16px)));
+}
+
+.cc-app.cc-bg-diag {
+  background-color: #FFFFFF;
+  background-image: url('../img/figma/bg_white_diagonal.png');
+  background-size: cover;
+  background-position: top center;
+}
+
+.cc-app.cc-bg-canvas {
+  background: var(--cc-bg-canvas);
+}
+
+.cc-app.cc-bg-soft {
+  background: var(--cc-bg-muted);
+}
+
+.cc-app.cc-bg-page {
+  background: var(--cc-grad-page);
+}
+
+/* Typography utilities */
+.cc-h1-italic {
+  font-family: var(--cc-font-sans);
+  font-size: 40px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.cc-h1-bold {
+  font-family: var(--cc-font-sans);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.cc-h1-32 {
+  font-family: var(--cc-font-sans);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.cc-h2 {
+  font-family: var(--cc-font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.cc-brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 10px;
+}
+
+.cc-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cc-back-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  color: #111827 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.cc-back-btn:hover {
+  background: #FFFFFF;
+  color: #BD0306 !important;
+  transform: translateX(-1px);
+}
+
+.cc-back-btn:active {
+  transform: scale(0.95);
+}
+
+.cc-back-btn.is-light {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.30);
+  box-shadow: none;
+  color: #FFFFFF !important;
+}
+
+.cc-back-btn.is-light:hover {
+  background: rgba(255, 255, 255, 0.34);
+  color: #FFFFFF !important;
+}
+
+.cc-brand-logo-tri {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.cc-brand-title {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #000000;
+  margin: 0;
+}
+
+.cc-brand-title .accent {
+  color: #D11619;
+}
+
+.cc-brand-subtitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: #000000;
+  margin: 2px 0 0;
+}
+
+.cc-notif-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cc-notif-btn svg {
+  width: 26px;
+  height: 26px;
+}
+
+.cc-notif-dot {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #D11619;
+}
+
+/* Connect AI centered header (2A..2M, 4) */
+.cc-connectai-top {
+  text-align: center;
+  padding: 24px 20px 10px;
+}
+
+.cc-connectai-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.cc-connectai-sub {
+  font-size: 15px;
+  font-weight: 500;
+  color: #000000;
+  margin-top: 2px;
+}
+
+/* Primary & Secondary Pill Buttons */
+.cc-btn-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--cc-r-pill);
+  background: var(--cc-grad-cta);
+  color: #FFFFFF !important;
+  font-family: var(--cc-font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  text-decoration: none !important;
+}
+
+.cc-btn-red:active {
+  transform: scale(0.985);
+}
+
+.cc-btn-silver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--cc-r-pill);
+  background: var(--cc-grad-silver);
+  color: #000000 !important;
+  font-family: var(--cc-font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+  text-decoration: none !important;
+}
+
+.cc-btn-silver:active {
+  transform: scale(0.985);
+}
+
+.cc-btn-block {
+  width: 100%;
+}
+
+.cc-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.cc-btn-row .cc-btn-red,
+.cc-btn-row .cc-btn-silver {
+  padding: 0 14px;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+/* Segmented Pill Tabs (7A, 8A, 8B, 9A, 11A, 11C, 1M) */
+.cc-seg-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 330px;
+  min-height: 40px;
+  background: #FFFFFF;
+  border-radius: var(--cc-r-tab);
+  padding: 6px 9px;
+  box-shadow: var(--cc-shadow-pill);
+  margin: 0 auto;
+}
+
+.cc-seg-tabs.cc-seg-gray {
+  max-width: 366px;
+  min-height: 48px;
+  padding: 5px;
+  background: var(--cc-grad-silver);
+  box-shadow: none;
+  border-radius: 22px;
+}
+
+.cc-seg-tab {
+  flex: 1;
+  height: 28px;
+  border: 0;
+  border-radius: var(--cc-r-tab);
+  background: transparent;
+  color: #010101;
+  font-family: var(--cc-font-sans);
+  font-size: 15px;
+  line-height: 19px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 0 10px;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.cc-seg-tabs.cc-seg-gray .cc-seg-tab {
+  color: #646464;
+  font-weight: 600;
+  height: 38px;
+  font-size: 15px;
+  line-height: 19px;
+}
+
+.cc-seg-tab.active {
+  background: var(--cc-grad-tab-pill);
+  color: #FFFFFF !important;
+}
+
+.cc-seg-tabs.cc-seg-gray .cc-seg-tab.active {
+  background: var(--cc-grad-cta);
+  color: #FFFFFF !important;
+}
+
+.cc-seg-divider {
+  width: 1px;
+  height: 20px;
+  background: #E5F8FF;
+  flex-shrink: 0;
+}
+
+/* Ice Gradient List Card (1B, 1D, 2K, 5, 8B, 11A, 11C-1) */
+.cc-card-ice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  border-radius: var(--cc-r-card);
+  background: var(--cc-grad-ice-card);
+  box-shadow: var(--cc-shadow-card);
+  width: 100%;
+  text-decoration: none;
+  color: #000000;
+}
+
+.cc-card-white {
+  background: #FFFFFF;
+  border-radius: var(--cc-r-card);
+  box-shadow: var(--cc-shadow-pill);
+  padding: 16px;
+}
+
+/* Circular Red Gradient Badge Icon */
+.cc-circle-red {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--cc-grad-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.cc-circle-red.lg {
+  width: 69px;
+  height: 69px;
+}
+
+.cc-circle-red.sm {
+  width: 40px;
+  height: 40px;
+}
+
+.cc-circle-gray {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--cc-grad-gray-circle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+/* Wizard Progress Bar (1E..1J, 2B..2G) */
+.cc-wizard-progress {
+  padding: 16px 32px 6px;
+}
+
+.cc-wizard-step-label {
+  text-align: right;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cc-text-subtle);
+  margin-bottom: 6px;
+}
+
+.cc-progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 19px;
+  background: var(--cc-track-gray);
+  overflow: hidden;
+}
+
+.cc-progress-fill {
+  height: 100%;
+  border-radius: 19px;
+  background: var(--cc-red-progress);
+  transition: width 0.25s ease;
+}
+
+/* Form Pill Inputs & Selects */
+.cc-field-group {
+  margin-bottom: 18px;
+}
+
+.cc-field-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.cc-input-pill,
+.cc-select-pill {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 57px;
+  border-radius: 21px;
+  border: 2px solid var(--cc-border-input);
+  background: #FFFFFF;
+  padding: 0 22px 0 34px;
+  font-family: var(--cc-font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: #000000;
+  caret-color: #000000;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cc-select-pill {
+  padding-right: 48px;
+}
+
+.cc-input-pill:focus,
+.cc-select-pill:focus {
+  border-color: var(--cc-red-primary);
+  box-shadow: 0 0 0 3px rgba(189, 3, 6, 0.12);
+}
+
+.cc-select-wrap {
+  position: relative;
+}
+
+.cc-select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-right: 3.6px solid #000000;
+  border-bottom: 3.6px solid #000000;
+  border-radius: 1px;
+  transform: translateY(-68%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Yes / No Toggle Pills (1F, 1G) */
+.cc-yn-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.cc-yn-btn {
+  height: 39px;
+  min-width: 103px;
+  padding: 0 9px 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--cc-grad-silver);
+  color: #000000;
+  font-family: var(--cc-font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.cc-yn-btn.active {
+  background: var(--cc-grad-cta);
+  color: #FFFFFF;
+}
+
+/* Custom Checkbox Row (2C, 2E, 2F, 2G) */
+.cc-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cc-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #000000;
+}
+
+.cc-check-item input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cc-check-box {
+  width: 19px;
+  height: 19px;
+  border-radius: 3px;
+  border: 2px solid #8A8A8A;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.cc-check-item input:checked + .cc-check-box {
+  background: var(--cc-red-primary);
+  border-color: var(--cc-red-primary);
+}
+
+.cc-check-item input:checked + .cc-check-box::after {
+  content: '';
+  width: 5px;
+  height: 9.5px;
+  border-right: 2.3px solid #FFFFFF;
+  border-bottom: 2.3px solid #FFFFFF;
+  transform: translateY(-1px) rotate(42deg);
+}
+
+/* Tips & Summary Pink Box (1E..1J, 1N, 1O, 2D, 2L, 11C-1) */
+.cc-tips-box {
+  background: var(--cc-bg-pink-soft);
+  border-radius: 11px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.cc-tips-title {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--cc-red-primary);
+  margin: 0 0 6px;
+}
+
+.cc-tips-text {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #000000;
+  margin: 0;
+}
+
+/* Status Pills */
+.cc-pill-yellow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  border-radius: 22px;
+  background: var(--cc-grad-yellow);
+  color: #000000;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.cc-pill-yellow.text-red {
+  color: var(--cc-red-primary);
+}
+
+.cc-pill-green {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 21px;
+  padding: 2px 10px;
+  border-radius: 22px;
+  background: var(--cc-green-pill);
+  color: var(--cc-green-text);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Floating 5-Tab Bottom Navigation Bar (Exact Figma Spec, Safe-Area Capped & Font-Scale Overlap-Proof) */
+/* IMPORTANT (DO NOT OVERWRITE): Keep height: auto + min-height: calc(62px + var(--cc-nav-safe-bottom, ...))
+   with min(env(safe-area-inset-bottom, 0px), 16px) and Android 0px override in cc_bottom_nav.php so
+   Android 15 / One UI 7 3-button WebViews (Samsung Z Fold 5) never produce a 48-60px white bottom gap,
+   and keep position: relative on .cc-nav-center-fab so the Scan QR circle never overlaps "Scan QR". */
+.cc-bottom-nav-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 768px;
+  height: auto;
+  min-height: calc(62px + var(--cc-nav-safe-bottom, min(env(safe-area-inset-bottom, 0px), 16px)));
+  background: #FFFFFF;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: var(--cc-shadow-nav);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 78px repeat(2, minmax(0, 1fr));
+  align-items: end;
+  z-index: 950;
+  padding: 8px 6px calc(10px + var(--cc-nav-safe-bottom, min(env(safe-area-inset-bottom, 0px), 16px)));
+  box-sizing: border-box;
+  overflow: visible;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.cc-bottom-nav-wrap *,
+.cc-bottom-nav-wrap *::before,
+.cc-bottom-nav-wrap *::after {
+  box-sizing: border-box;
+}
+
+.cc-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 0;
+  font-family: var(--cc-font-nav);
+  font-size: 8px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #111827;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 2px 2px 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cc-nav-item.active {
+  color: var(--cc-red-nav);
+  font-weight: 400;
+}
+
+.cc-nav-item svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.cc-nav-center-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  position: relative;
+  min-width: 0;
+  text-decoration: none !important;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0 2px;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cc-nav-center-fab {
+  position: relative;
+  top: auto;
+  left: auto;
+  margin-top: -42px;
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--cc-red-ring);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  z-index: 2;
+}
+
+.cc-nav-center-inner {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cc-nav-center-label {
+  display: block;
+  font-family: var(--cc-font-nav);
+  font-size: 8px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #111827;
+  white-space: nowrap;
+  margin-top: 0;
+}
+
+/* Modal / Drawer Base */
+.cc-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+.cc-modal-backdrop.open {
+  display: flex;
+}
+
+.cc-modal-sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 406px;
+  background: #FFFFFF;
+  border-radius: 22px;
+  padding: 20px;
+  max-height: 86vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+}
+
+/* Desktop/Mobile Hybrid Shell Guards (Unified Figma UI inside Desktop Sidebar >=769px | Mobile 1:1 <=768px) */
+@media (max-width: 768px) {
+  .cc-mobile-only-view .main-header,
+  .cc-mobile-only-view .main-sidebar,
+  .cc-mobile-only-view .main-footer .icon-grid2,
+  .cc-mobile-only-view .floating-wrapper,
+  .cc-mobile-only-view .desktop-legacy-layout,
+  .wrapper.cc-figma-desktop-wrapper > .main-header,
+  .wrapper.cc-figma-desktop-wrapper > .main-sidebar,
+  .cc-legacy-desktop-hidden,
+  .cc-desktop-shell:not(.cc-figma-desktop-wrapper) {
+    display: none !important;
+  }
+
+  .wrapper.cc-figma-desktop-wrapper,
+  .wrapper.cc-figma-desktop-wrapper > .content-wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  /* Keep .main-footer itself renderable so #scanner-modal, #qrResultModal, #warningLocation remain functional */
+  .cc-mobile-only-view .main-footer {
+    display: block !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .cc-mobile-only-view .content-wrapper {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    min-height: 100vh !important;
+  }
+
+  .cc-mobile-only-view .cc-mobile-figma-shell,
+  .cc-mobile-shell {
+    display: block !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .cc-legacy-desktop-hidden {
+    display: none !important;
+  }
+
+  .cc-mobile-only-view .cc-mobile-figma-shell,
+  .cc-mobile-shell {
+    display: block !important;
+  }
+
+  .cc-desktop-shell {
+    display: block !important;
+  }
+}
+
+/* Loading spinner only (Figma get_motion_context = empty; no fabricated decorative bounce) */
+@keyframes ccSpin {
+  to { transform: rotate(360deg); }
+}
+
+.cc-spin-slow {
+  animation: ccSpin 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-spin-slow,
+  .cc-analyze-ring,
+  .cc-analyze-spinner {
+    animation: none !important;
+  }
+  .cc-app *,
+  .cc-app *::before,
+  .cc-app *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

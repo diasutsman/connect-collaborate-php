@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Connect Collaborate - Public & Standalone Niche Figma Theme
+   Used by Privacypolicy, Presence_view, Checkfinresult_view2, Polisresult_view2
+   Fluid edge-to-edge across 360px -> 645px -> 820px -> 1440px+ (Zero hard caps)
+   ========================================================================== */
+
+body.cc-pub-body {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100dvh;
+  background: #F4F4F4 !important;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  color: #111111;
+  overflow-x: hidden !important;
+}
+
+body.cc-pub-body * {
+  box-sizing: border-box;
+}
+
+/* Suppress mobile bottom nav & floating astronaut on standalone public/shared views */
+body.cc-pub-body .cc-bottom-nav-wrap,
+body.cc-pub-body .cc-secondary-bottom-nav,
+body.cc-pub-body .main-footer .icon-grid2,
+body.cc-pub-body .floating-wrapper {
+  display: none !important;
+}
+
+body.cc-pub-body .main-footer {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Curved Crimson Wave Hero Banner */
+.cc-pub-hero {
+  position: relative;
+  width: 100%;
+  padding: clamp(20px, 3vw, 30px) clamp(16px, 4vw, 36px) clamp(40px, 5vw, 56px);
+  background-color: #8F0002;
+  background-image: linear-gradient(180deg, rgba(118, 0, 2, 0.36) 0%, rgba(168, 0, 3, 0.14) 55%, rgba(120, 0, 2, 0.38) 100%),
+                    url('../img/figma/hero_red_wave.png');
+  background-size: cover;
+  background-position: center 62%;
+  border-radius: 0 0 44% 44% / 0 0 28px 28px;
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(143, 0, 2, 0.22);
+}
+
+.cc-pub-hero-inner {
+  width: min(100%, 1160px);
+  margin: 0 auto;
+}
+
+.cc-pub-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cc-pub-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.cc-pub-brand img {
+  height: 28px !important;
+  width: auto !important;
+  display: block;
+  flex-shrink: 0;
+}
+
+.cc-pub-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  color: #FFFFFF !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background 0.15s ease;
+}
+
+.cc-pub-back:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.cc-pub-title {
+  margin: 0 0 4px;
+  font-size: clamp(22px, 4.4vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+
+.cc-pub-sub {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.45;
+}
+
+/* Fluid Content Shell */
+.cc-pub-shell {
+  width: min(100%, 1160px);
+  margin: -22px auto 0;
+  padding: 0 clamp(14px, 3vw, 32px) 40px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Privacy Policy Document Card */
+.cc-pub-doc-card {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  background: #FFFFFF;
+  border-radius: 22px;
+  padding: clamp(22px, 4vw, 40px);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+.cc-pub-doc-card h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(16px, 2.4vw, 20px);
+  font-weight: 800;
+  color: #111111;
+  margin: 26px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid #BD0306;
+  line-height: 1.3;
+}
+
+.cc-pub-doc-card h1:first-child {
+  margin-top: 0;
+}
+
+.cc-pub-doc-card p,
+.cc-pub-doc-card li {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #374151;
+}
+
+.cc-pub-doc-card ul {
+  padding-left: 20px;
+  margin: 8px 0 14px;
+}
+
+.cc-pub-doc-card a {
+  color: #BD0306;
+  font-weight: 600;
+}
+
+/* Public Checkfin & Polis Result Overrides (Zero Legacy Margin Clipping) */
+body.cc-pub-result .wrapper,
+body.cc-pub-form .wrapper {
+  background: transparent !important;
+  overflow-x: hidden !important;
+  position: relative;
+  z-index: 3;
+}
+
+body.cc-pub-result .content-header,
+body.cc-pub-form .content-header {
+  display: none !important;
+}
+
+body.cc-pub-result .content,
+body.cc-pub-form .content {
+  width: min(100%, 1160px);
+  margin: 0 auto !important;
+  padding: 0 clamp(14px, 3vw, 28px) !important;
+}
+
+body.cc-pub-result .wrapper > .content:first-of-type,
+body.cc-pub-result .wrapper > .col-md-12 > .content:first-of-type,
+body.cc-pub-form .wrapper > .content:first-of-type,
+body.cc-pub-form .wrapper > section.content:first-of-type {
+  margin-top: 16px !important;
+  position: relative;
+  z-index: 2;
+}
+
+body.cc-pub-result .wrapper .hero-unit:not(.backgroundpoin),
+body.cc-pub-result .hero-unit {
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 0 18px !important;
+  padding: clamp(18px, 3.2vw, 32px) !important;
+  border-radius: 22px !important;
+  background: #FFFFFF !important;
+  color: #111111 !important;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08) !important;
+  border: 1px solid rgba(15, 23, 42, 0.05) !important;
+}
+
+body.cc-pub-form .wrapper > .content > section.content,
+body.cc-pub-result .wrapper > .content > section.content {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+body.cc-pub-form .btn-start {
+  background: linear-gradient(276deg, #E22528 3.22%, #BD0306 61.69%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 10px 28px !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px rgba(189, 3, 6, 0.24) !important;
+}
+
+body.cc-pub-form .btn-back {
+  background: #F3F4F6 !important;
+  color: #374151 !important;
+  border: 1px solid #D1D5DB !important;
+  border-radius: 999px !important;
+  padding: 10px 26px !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+body.cc-pub-result .btn.btn-default {
+  background: linear-gradient(276deg, #E22528 3.22%, #BD0306 61.69%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 8px 18px !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px rgba(189, 3, 6, 0.24) !important;
+}
+
+body.cc-pub-result .col-md-12,
+body.cc-pub-result .divup,
+body.cc-pub-result .divtext,
+body.cc-pub-result .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+body.cc-pub-result .hero-unit img {
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* Presence QR Standalone Card Polish */
+body.cc-pub-presence .cc-pub-shell .box-body {
+  background: #FFFFFF !important;
+  border-radius: 22px !important;
+  padding: clamp(18px, 3vw, 30px) !important;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+body.cc-pub-presence .personalprof {
+  border: none !important;
+  padding: 0 !important;
+}
+
+body.cc-pub-presence #txtKeterangan {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: 14px !important;
+  border: 1.5px solid #E5E7EB !important;
+  background: #F9FAFB !important;
+  padding: 12px 14px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #111111 !important;
+  margin-top: 8px;
+}
+
+body.cc-pub-presence #txtKeterangan:focus {
+  outline: none;
+  border-color: #BD0306 !important;
+  background: #FFFFFF !important;
+}
+
+body.cc-pub-presence .col-md-3 > div[style*="width: 270px"] {
+  width: 100% !important;
+  max-width: 270px;
+  margin: 8px auto 0;
+}
+
+body.cc-pub-presence .col-md-3 img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 14px;
+  border: 1px solid #ECEEF2;
+  padding: 8px;
+  background: #FFFFFF;
+}
